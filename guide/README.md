@@ -2,7 +2,7 @@
 
 # Guide 文档索引
 
-分层概念与 API 速查。约定与 DevStudio 用法也放在本目录。
+分层概念与 API 速查。约定放在本目录。DevStudio 工具说明见 [`docs/devstudio/`](../devstudio/README.md)。
 
 ## 分层（主文档）
 
@@ -19,6 +19,6 @@
 |:-----|:-----|
 | [api-index.md](api-index.md) | 公开头与 API 导航 |
 | [conventions.md](conventions.md) | 文档与代码约定 |
-| [devstudio.md](devstudio.md) | DevStudio：CLI / MCP / Skill；两段式；设备 7777 |
+| [DevStudio](../devstudio/README.md) | 索引；[Celestia](../devstudio/celestia.md) / [SDK only·客户应用](../devstudio/sdk.md) |
 
-Skill 正文在 `devstudio/celestia/`、`devstudio/sdk/`，由工程根 **`AGENTS.md`** 引用（`./build.sh` / `devstudio init` 生成）。**不要**复制到 `.cursor` / `.claude` / `.vscode`。
+Skill 正文在工程根 `devstudio/celestia/`、`devstudio/sdk/`，由 **`AGENTS.md`** 引用（`./build.sh` / `devstudio init` 生成）。**不要**复制到 `.cursor` / `.claude` / `.vscode`。

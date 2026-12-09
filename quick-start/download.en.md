@@ -65,7 +65,7 @@ celestia/system/
 ├── core/                     ← synced by repo
 ├── AnyCloud39AV200/V1.04/    ← Nova
 ├── AnyCloud39AV100_V2/V2.05/ ← Luna production (V2.04 is luna_dev)
-└── Sky39AV130/V1.01/         ← Mira (AOS)
+└── Sky39AV130/V1.03/         ← Mira current (AOS, V1.01 kept for rollback)
 ```
 
 Vendor `.ko`, `.so`, `.a`, models, fonts, and burn images are not in the tree either. See [open-source risks](../open-source.en.md).
@@ -82,3 +82,4 @@ repo forall -c 'git pull'
 
 - [Build](build.en.md)
 - [Deploy](deploy.en.md)
+- [DevStudio](../devstudio/README.en.md)

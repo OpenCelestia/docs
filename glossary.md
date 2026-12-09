@@ -296,7 +296,7 @@ flowchart LR
 | 术语 | 本项目含义 | 代码依据 |
 |:-----|:-----------|:---------|
 | **skill** | 面向 AI 编码助手的**可执行知识单元**，含边界、命令、排障路径 | 运行时：`devstudio/**/SKILL.md`（见工程根 `AGENTS.md`） |
-| **DevStudio** | 工程根 `devstudio/`：CLI / MCP / Skill；维护 `AGENTS.md` 与 `devstudio.yaml` | [guide/devstudio.md](guide/devstudio.md) |
+| **DevStudio** | 工程根 `devstudio/`：CLI / MCP / Skill；维护 `AGENTS.md` 与 `devstudio.yaml` | [索引](devstudio/README.md) · [Celestia](devstudio/celestia.md) · [SDK](devstudio/sdk.md) |
 | **guide** | 面向人的**概念与 API 说明** | `docs/guide/` |
 | **quick-start** | 拉码 → 编译 → 烧录 → 验证的线性路径 | `docs/quick-start/` |
 | **事实优先级** | 文档与代码冲突时的采信顺序：`tests/` › `*.c` › `*.h` › `Makefile` / `build.sh` / `config.mk` › `docs/` | `docs/CONTRIBUTING.md` |

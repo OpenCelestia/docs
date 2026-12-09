@@ -1,3 +1,5 @@
+<p align="right"><a href="bsp-and-products.en.md">English</a> | <b>中文</b></p>
+
 # Build & BSP
 
 ---
@@ -38,7 +40,7 @@ flowchart TB
             P1["project/anypi_nova_dev/\n✅\n(AV200 V1.04)"]
             P1L["project/anypi_luna/\n✅\n(AV100_V2 V2.05)"]
             P1D["project/anypi_luna_dev/\n✅\n(AV100_V2 V2.04)"]
-            P3["project/anypi_mira_dev/\n✅\n(Sky39AV130 V1.01)"]
+            P3["project/anypi_mira_dev/\n✅\n(Sky39AV130 V1.03)"]
             P2["project/new_project/\n⬜"]
         end
     end
@@ -87,7 +89,8 @@ Celestia 源码树
 ├── system/
 │   ├── AnyCloud39AV200/V1.04/    ✅ Nova 厂商 PDK（另可能有 V1.03）
 │   ├── AnyCloud39AV100_V2/V2.05/ ✅ Luna（V2.04 亦存在）
-│   ├── Sky39AV130/V1.01/         ✅ Mira（aos）
+│   ├── Sky39AV130/V1.01/         ✅ 保留，回退用
+│   ├── Sky39AV130/V1.03/         ✅ Mira 当前（aos）
 │   └── NewSoC_A/                 ⬜
 ├── third_party/          ← 跨 SoC 共用
 └── project/
@@ -95,7 +98,7 @@ Celestia 源码树
     ├── anypi_nova_dev/   ✅ EVB → AV200 V1.04 / nova_main
     ├── anypi_luna/       ✅ Luna 穿戴级 → AV100_V2 V2.05 / luna_main
     ├── anypi_luna_dev/   ✅ IOTCamera → AV100_V2 V2.04 / luna_dev_main
-    ├── anypi_mira_dev/       ✅ IOTCamera → Sky39AV130 V1.01 / mira_main（aos）
+    ├── anypi_mira_dev/       ✅ IOTCamera → Sky39AV130 V1.03 / mira_main（aos）
     └── new_project/      ⬜
 ```
 
@@ -145,14 +148,14 @@ flowchart LR
 | 变量 | anypi_nova | anypi_nova_dev | anypi_luna | anypi_luna_dev | anypi_mira_dev |
 |------|------------|----------------|------------|----------------|------------|
 | `CONFIG_SOC_PLATFORM` | `AnyCloud39AV200` | `AnyCloud39AV200` | `AnyCloud39AV100_V2` | `AnyCloud39AV100_V2` | `Sky39AV130` |
-| `CONFIG_SOC_SDK_VERSION` | `V1.04` | `V1.04` | `V2.05` | `V2.04` | `V1.01` |
+| `CONFIG_SOC_SDK_VERSION` | `V1.04` | `V1.04` | `V2.05` | `V2.04` | `V1.03` |
 | `CONFIG_OS_NAME` | `linux` | `linux` | `linux` | `linux` | `aos` |
 | `CONFIG_BOARD` | `PDB_MBD_AK3918AV200_ACTCAM` | `EVB_MBD_AK3918AV200` | `PDB_MBD_KM01W_ACTCAM` | `EVB_MBD_KM01A` | `EVB_CBD_AK3918AV130` |
 | `CONFIG_APP_MAIN_TARGET` | `ipc_main` | `nova_main` | `luna_main` | `luna_dev_main` | `mira_main` |
 | `CONFIG_WIFI_TYPE` | `atbm6162` | —（板级） | `aic8800` | `atbm6032` | — |
 | `CONFIG_CELESTIA_FASTSYS` | `y` | `y` | `n` | `n` | `n` |
 
-> anypi_mira_dev（aos）通过项目自带 `setup_toolchain.sh` 提供 `arm-none-eabi-`（alios）工具链，`build.sh` 检测到 `CONFIG_OS_NAME=aos` 时自动 source。
+> anypi_mira_dev（aos）通过项目自带 `setup_toolchain.sh` 按 SDK 版本提供 `arm-none-eabi-`。当前 V1.03 优先 `/opt/arm-aos-eabi-reentsmall`；V1.01 为 `/opt/arm-alios-eabi`。`build.sh` 检测到 `CONFIG_OS_NAME=aos` 时自动 source。
 
 ### 3.2 Application 层开关
 
@@ -493,7 +496,7 @@ project/anypi_luna/
 | 维度 | anypi_nova | anypi_nova_dev | anypi_luna | anypi_luna_dev | anypi_mira_dev |
 |---|---|---|---|---|---|
 | SoC | AnyCloud39AV200 | AnyCloud39AV200 | AnyCloud39AV100_V2 | AnyCloud39AV100_V2 | Sky39AV130 |
-| SDK | V1.04 | V1.04 | V2.05 | V2.04 | V1.01 |
+| SDK | V1.04 | V1.04 | V2.05 | V2.04 | V1.03 |
 | Board | PDB_MBD_AK3918AV200_ACTCAM | EVB_MBD_AK3918AV200 | PDB_MBD_KM01W_ACTCAM | EVB_MBD_KM01A | EVB_CBD_AK3918AV130 |
 | 屏幕 | 800×480 | 1024×600 | 240×240 | 无显示 | 无显示 |
 | 主程序 | `ipc_main` | `nova_main` | `luna_main` | `luna_dev_main` | `mira_main` |
@@ -542,7 +545,21 @@ flowchart TB
 > **通常无需改**：Application / Framework / `hardware/include/`。
 > **system/core**：仅为已有模块补新 SoC HAL 时**不动**；新增**全新** HAL 模块时才在 `system_error.h` 追加 `HARDWARE_MODULE_*`（见 celestia-system-core）。
 > 新芯片追问清单：[roles.md §4](roles.md#4-新芯片)、celestia-hardware。
-> **RTOS/AOS 芯片**（SDK 用户态只产 `.a`，如 Sky39AV130/mira）：上述流程之外还需 POSIX compat 垫片、`.so`→`.a` 静态链接与 BSP 内核补丁，走 celestia-aos-port（Linux 产品移植 AOS）。
+> **RTOS/AOS 芯片**（SDK 用户态只产 `.a`，如 Sky39AV130/mira）：上述流程之外还需 POSIX compat 垫片、`.so`→`.a` 静态链接与 BSP 内核补丁，走 celestia-aos-port（Linux 产品移植 AOS）。Sky39AV130 V1.03 的 CPU/内存优化清单在 `devstudio/sdk/adapters/Sky39AV130_V1.03/tune/`。
+
+### 已移植芯片升级 SDK 版本（全平台）
+
+芯片目录已经接过、只升 SDK 版本时，按下面五步，再回到步骤⑧编译。第一次接入新 SoC 仍用上面的八步。增加一个芯片版本时，Adapter 和版本一起交。
+
+| 步骤 | 全平台动作 | RTOS 额外 |
+|------|------------|-----------|
+| 1. 核对编译链 | 对比新旧 SDK 的 `tools/toolchain/` 与 `rules.mk` 的 `CROSS_COMPILE`，确认 `*-gcc -dumpmachine` / `-dumpversion` 属于新包。变了就换工具链并清掉上一版 `out/<产品>/toolchain/` 缓存，再排编译错误 | Sky39AV130：V1.01 为 `arm-alios-eabi`，V1.03 为 `arm-aos-eabi-reentsmall`。旧 `/opt/arm-alios-eabi` 还在时会静默被用上 |
+| 2. 生成 Adapter | SDK 放到 `system/<SoC>/<V>/` 后执行 `devstudio adapter generate --sdk system/<SoC>/<V>`，写出 `devstudio/sdk/adapters/<SoC>_<V>/`。已有同名目录且要按新树重做时加 `--force` | 与 Linux 相同。没有这份 Adapter 时，检索仍停在上一版 |
+| 3. 新 CONFIG 并入产品 | 把新版芯片平台 `config.mk` 相对上一版多出来的 `CONFIG_*` 写入 `project/<产品>/config.mk`，再按本产品改取值 | 板级 overlay 整份替换厂商 `config.mk`，同一批键还要出现在 `board/<Board>/config.mk` |
+| 4. 编到最新固件 | `./build.sh --product-name <产品>`，修到镜像生成。新问题：全平台补回本节；只在 RTOS 出现的补 aos-port。然后通知用户，并给出镜像路径 | 镜像在 `out/<产品>/build/system/<SoC>/<V>/image/` |
+| 5. 在线则升级 | 先看 `CONFIG_OS_NAME`。`linux` 且 Studio TCP 7777 可达：`devstudio device firmware`，不写引导分区。板号未给出时先问 | `aos`：`devstudio device burn --product <产品> --kind app\|part\|full`。7777 只有 `file`，不用 `device firmware` |
+
+两个通道都不通时，只通知固件已就绪。
 
 ---
 

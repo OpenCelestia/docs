@@ -3,7 +3,7 @@
 # Collaborate by scenario (ask to fill gaps)
 
 > This page only covers: for common scenarios, **ask via IDE Ask / MCP forms for missing info**, then land the change. Do not paste fill-in tables; do not make the user fill a form first.
-> DevStudio capabilities: [devstudio](../guide/devstudio.en.md). Skill paths: workspace-root `AGENTS.md`.
+> DevStudio: Celestia trees → [celestia](../devstudio/celestia.en.md); SDK-only / customer app → [sdk](../devstudio/sdk.en.md). Skill paths: workspace-root `AGENTS.md`.
 
 ## 1. How to use
 

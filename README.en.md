@@ -87,7 +87,7 @@ Every current product sets `CONFIG_HW_CAMERA=y` and `CONFIG_FW_MULTIMEDIA_CAMERA
 | `anypi_nova_dev` | AnyCloud39AV200 / V1.04 | `EVB_MBD_AK3918AV200` | `TABLET` (EVB) | 1024×600 | `nova_main` | linux |
 | `anypi_luna` | AnyCloud39AV100_V2 / V2.05 | `PDB_MBD_KM01W_ACTCAM` | `WEARABLE` | 240×240 | `luna_main` | linux |
 | `anypi_luna_dev` | AnyCloud39AV100_V2 / V2.04 | `EVB_MBD_KM01A` | `IOTCamera` | none | `luna_dev_main` | linux |
-| `anypi_mira_dev` | Sky39AV130 / V1.01 | `EVB_CBD_AK3918AV130` | `IOTCamera` | none | `mira_main` | **aos** |
+| `anypi_mira_dev` | Sky39AV130 / V1.03 | `EVB_CBD_AK3918AV130` | `IOTCamera` | none | `mira_main` | **aos** |
 
 Selection and boot split: [form factors](architecture/form-factor.en.md).
 
@@ -160,10 +160,11 @@ Where a new file goes: [directory map](architecture/directory-map.en.md).
 | Add a board or SoC | [bsp-and-products.en.md](quick-start/bsp-and-products.en.md) |
 | Look up an API | [api-index.en.md](guide/api-index.en.md) |
 | Doc and code rules | [conventions.en.md](guide/conventions.en.md) |
-| Install / use DevStudio (CLI / MCP / push) | [devstudio.en.md](guide/devstudio.en.md) |
+| Install / use DevStudio (pick by state) | [devstudio/README.en.md](devstudio/README.en.md) |
+| DevStudio on a Celestia tree | [devstudio/celestia.en.md](devstudio/celestia.en.md) |
+| DevStudio on SDK-only / SDK+customer app | [devstudio/sdk.en.md](devstudio/sdk.en.md) |
 | Work with AI by scenario | [roles.en.md](quick-start/roles.en.md) → Skills hit by root `AGENTS.md` |
-| Push an app with Studio | [devstudio.en.md](guide/devstudio.en.md) |
-| Debug / push on a board | [devstudio.en.md](guide/devstudio.en.md) §7 · celestia-debug / celestia-studio Skill |
+| Push / debug / AOS burn on a board | [devstudio/celestia.en.md](devstudio/celestia.en.md) §6–§7 · celestia-debug / celestia-studio / anyka-dev-mcp |
 | See what was removed before GitHub | [open-source.en.md](open-source.en.md) |
 
 ---
@@ -171,7 +172,7 @@ Where a new file goes: [directory map](architecture/directory-map.en.md).
 ## 8. Skills
 
 Skill bodies live under `devstudio/celestia/` and `devstudio/sdk/`, referenced from workspace-root **`AGENTS.md`** (written by `./build.sh` / `devstudio init`).
-**Do not** copy them into `.cursor` / `.claude` / `.vscode`. See [guide/devstudio.en.md](guide/devstudio.en.md); MCP defs are under `devstudio/ide/`.
+**Do not** copy them into `.cursor` / `.claude` / `.vscode`, and **do not** keep a `docs/skills/` mirror. DevStudio doc index: [devstudio/README.en.md](devstudio/README.en.md); MCP defs under workspace-root `devstudio/ide/`.
 
 
 ---
@@ -190,6 +191,6 @@ Skill bodies live under `devstudio/celestia/` and `devstudio/sdk/`, referenced f
 
 [Top](#celestia) · [Architecture](architecture/overview.en.md) ·
 [Form factors](architecture/form-factor.en.md) · [Glossary](glossary.en.md) ·
-[Conventions](guide/conventions.en.md) · [DevStudio](guide/devstudio.en.md)
+[Conventions](guide/conventions.en.md) · [DevStudio](devstudio/README.en.md)
 
 </div>

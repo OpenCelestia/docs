@@ -40,7 +40,7 @@ flowchart TB
             P1["project/anypi_nova_dev/\n✅\n(AV200 V1.04)"]
             P1L["project/anypi_luna/\n✅\n(AV100_V2 V2.05)"]
             P1D["project/anypi_luna_dev/\n✅\n(AV100_V2 V2.04)"]
-            P3["project/anypi_mira_dev/\n✅\n(Sky39AV130 V1.01)"]
+            P3["project/anypi_mira_dev/\n✅\n(Sky39AV130 V1.03)"]
             P2["project/new_project/\n⬜"]
         end
     end
@@ -89,7 +89,8 @@ Celestia source tree
 ├── system/
 │   ├── AnyCloud39AV200/V1.04/    ✅ Nova vendor PDK (V1.03 may also exist)
 │   ├── AnyCloud39AV100_V2/V2.05/ ✅ Luna (V2.04 also exists)
-│   ├── Sky39AV130/V1.01/         ✅ Mira (aos)
+│   ├── Sky39AV130/V1.01/         ✅ kept for rollback
+│   ├── Sky39AV130/V1.03/         ✅ current Mira (aos)
 │   └── NewSoC_A/                 ⬜
 ├── third_party/          ← shared across SoCs
 └── project/
@@ -97,7 +98,7 @@ Celestia source tree
     ├── anypi_nova_dev/   ✅ EVB → AV200 V1.04 / nova_main
     ├── anypi_luna/       ✅ Luna wearable → AV100_V2 V2.05 / luna_main
     ├── anypi_luna_dev/   ✅ IOTCamera → AV100_V2 V2.04 / luna_dev_main
-    ├── anypi_mira_dev/       ✅ IOTCamera → Sky39AV130 V1.01 / mira_main (aos)
+    ├── anypi_mira_dev/       ✅ IOTCamera → Sky39AV130 V1.03 / mira_main (aos)
     └── new_project/      ⬜
 ```
 
@@ -147,14 +148,14 @@ At startup, `scripts/build.sh` parses all `CONFIG_*` variables from `project/<pr
 | Variable | anypi_nova | anypi_nova_dev | anypi_luna | anypi_luna_dev | anypi_mira_dev |
 |------|------------|----------------|------------|----------------|------------|
 | `CONFIG_SOC_PLATFORM` | `AnyCloud39AV200` | `AnyCloud39AV200` | `AnyCloud39AV100_V2` | `AnyCloud39AV100_V2` | `Sky39AV130` |
-| `CONFIG_SOC_SDK_VERSION` | `V1.04` | `V1.04` | `V2.05` | `V2.04` | `V1.01` |
+| `CONFIG_SOC_SDK_VERSION` | `V1.04` | `V1.04` | `V2.05` | `V2.04` | `V1.03` |
 | `CONFIG_OS_NAME` | `linux` | `linux` | `linux` | `linux` | `aos` |
 | `CONFIG_BOARD` | `PDB_MBD_AK3918AV200_ACTCAM` | `EVB_MBD_AK3918AV200` | `PDB_MBD_KM01W_ACTCAM` | `EVB_MBD_KM01A` | `EVB_CBD_AK3918AV130` |
 | `CONFIG_APP_MAIN_TARGET` | `ipc_main` | `nova_main` | `luna_main` | `luna_dev_main` | `mira_main` |
 | `CONFIG_WIFI_TYPE` | `atbm6162` | — (board-level) | `aic8800` | `atbm6032` | — |
 | `CONFIG_CELESTIA_FASTSYS` | `y` | `y` | `n` | `n` | `n` |
 
-> anypi_mira_dev (aos) uses project `setup_toolchain.sh` for `arm-none-eabi-` (alios); `build.sh` sources it when `CONFIG_OS_NAME=aos`.
+> anypi_mira_dev (aos) uses project `setup_toolchain.sh` to select `arm-none-eabi-` from the SDK version. Current V1.03 prefers `/opt/arm-aos-eabi-reentsmall`; V1.01 uses `/opt/arm-alios-eabi`. `build.sh` sources the script when `CONFIG_OS_NAME=aos`.
 
 ### 3.2 Application layer switches
 
@@ -495,7 +496,7 @@ project/anypi_luna/
 | Dimension | anypi_nova | anypi_nova_dev | anypi_luna | anypi_luna_dev | anypi_mira_dev |
 |---|---|---|---|---|---|
 | SoC | AnyCloud39AV200 | AnyCloud39AV200 | AnyCloud39AV100_V2 | AnyCloud39AV100_V2 | Sky39AV130 |
-| SDK | V1.04 | V1.04 | V2.05 | V2.04 | V1.01 |
+| SDK | V1.04 | V1.04 | V2.05 | V2.04 | V1.03 |
 | Board | PDB_MBD_AK3918AV200_ACTCAM | EVB_MBD_AK3918AV200 | PDB_MBD_KM01W_ACTCAM | EVB_MBD_KM01A | EVB_CBD_AK3918AV130 |
 | Display | 800×480 | 1024×600 | 240×240 | none | none |
 | Main binary | `ipc_main` | `nova_main` | `luna_main` | `luna_dev_main` | `mira_main` |
@@ -544,7 +545,21 @@ flowchart TB
 > **Usually unchanged**: Application / Framework / `hardware/include/`.
 > **system/core**: leave as-is when only adding HAL for existing modules; append `HARDWARE_MODULE_*` in `system_error.h` only for **brand-new** HAL modules (see celestia-system-core（见 `AGENTS.md` / DevStudio Skill）).
 > Per-module checklist and AI worksheets: [roles.en.md Section 4](roles.en.md#4-new-soc-port-developer), celestia-hardware（见 `AGENTS.md` / DevStudio Skill）.
-> **RTOS/AOS chips** (SDK user space only `.a`, e.g. Sky39AV130/mira): beyond the above, POSIX compat shims, `.so`→`.a` static link, and BSP kernel patches — see celestia-aos-port（见 `AGENTS.md` / DevStudio Skill） (port Linux products to AOS).
+> **RTOS/AOS chips** (SDK user space only `.a`, e.g. Sky39AV130/mira): beyond the above, POSIX compat shims, `.so`→`.a` static link, and BSP kernel patches — see celestia-aos-port (port Linux products to AOS). Sky39AV130 V1.03 CPU/memory tuning notes live in `devstudio/sdk/adapters/Sky39AV130_V1.03/tune/`.
+
+### Upgrading the SDK of an already-ported chip (all platforms)
+
+When the chip directory already exists and only the SDK version changes, do these five steps, then return to step ⑧ to build. A first-time SoC still uses the eight steps above. Adding a chip version always includes its Adapter in the same change.
+
+| Step | All platforms | RTOS extra |
+|------|----------------|------------|
+| 1. Check the toolchain | Diff the old and new SDK's `tools/toolchain/` and `rules.mk` `CROSS_COMPILE`. Confirm `*-gcc -dumpmachine` / `-dumpversion` belong to the new package. If it changed, switch compilers and drop the previous `out/<product>/toolchain/` cache before chasing build errors | Sky39AV130: V1.01 is `arm-alios-eabi`; V1.03 is `arm-aos-eabi-reentsmall`. A leftover `/opt/arm-alios-eabi` is picked up silently |
+| 2. Generate the Adapter | After the tree is at `system/<SoC>/<V>/`, run `devstudio adapter generate --sdk system/<SoC>/<V>`. Output is `devstudio/sdk/adapters/<SoC>_<V>/`. Add `--force` to rebuild an existing adapter from the new tree | Same as Linux. Without this adapter, lookup stays on the previous release |
+| 3. Merge new CONFIG | Copy `CONFIG_*` keys that exist only in the new chip `config.mk` into `project/<product>/config.mk`, then set values for this product | The board overlay replaces the vendor `config.mk` wholesale, so the same keys also go into `board/<Board>/config.mk` |
+| 4. Build the latest image | `./build.sh --product-name <product>` until the image is produced. Add new findings here when they apply to every chip; add RTOS-only findings to aos-port. Then tell the user and give the image path | Images are under `out/<product>/build/system/<SoC>/<V>/image/` |
+| 5. Upgrade if reachable | Branch on `CONFIG_OS_NAME`. `linux` with Studio TCP 7777 up: `devstudio device firmware`. Leave boot partitions unwritten. Ask for the board address when it was not given | `aos`: `devstudio device burn --product <product> --kind app\|part\|full`. Port 7777 exposes only `file`, so do not use `device firmware` |
+
+If neither channel is up, report that the image is ready and stop.
 
 ---
 

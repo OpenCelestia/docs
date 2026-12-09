@@ -94,7 +94,7 @@ Celestia 是跑在**安凯微（Anyka）智能视觉 SoC 的厂商 SDK** 之上�
 | `anypi_nova_dev` | AnyCloud39AV200 / V1.04 | `EVB_MBD_AK3918AV200` | `TABLET`（EVB） | 1024×600 | `nova_main` | linux |
 | `anypi_luna` | AnyCloud39AV100_V2 / V2.05 | `PDB_MBD_KM01W_ACTCAM` | `WEARABLE` | 240×240 | `luna_main` | linux |
 | `anypi_luna_dev` | AnyCloud39AV100_V2 / V2.04 | `EVB_MBD_KM01A` | `IOTCamera` | 无显示屏 | `luna_dev_main` | linux |
-| `anypi_mira_dev` | Sky39AV130 / V1.01 | `EVB_CBD_AK3918AV130` | `IOTCamera` | 无显示屏 | `mira_main` | **aos** |
+| `anypi_mira_dev` | Sky39AV130 / V1.03 | `EVB_CBD_AK3918AV130` | `IOTCamera` | 无显示屏 | `mira_main` | **aos** |
 
 > 判据矩阵、启动分岔、各形态配置清单与选型流程见
 > **[产品形态](architecture/form-factor.md)**。
@@ -174,14 +174,17 @@ docs/
 │   ├── directory-map.md          ← 目录职责与新文件放置
 │   └── images/overview.png
 ├── quick-start/                  ← download · build · deploy · bsp-and-products · roles
-└── guide/                        ← 分层概念与 API + DevStudio
-    ├── README.md                 ← Guide 索引
-    ├── application.md            ← 应用层
-    ├── framework.md / *-api.md   ← 框架与 API
-    ├── hardware-hal.md / *-api.md← HAL 与 API
-    ├── system-core.md / *-api.md ← system/core 与 API
-    ├── api-index.md / conventions.md
-    └── devstudio.md               ← DevStudio CLI / MCP / Skill / 推板
+├── guide/                        ← 分层概念与 API
+│   ├── README.md                 ← Guide 索引
+│   ├── application.md            ← 应用层
+│   ├── framework.md / *-api.md   ← 框架与 API
+│   ├── hardware-hal.md / *-api.md← HAL 与 API
+│   ├── system-core.md / *-api.md ← system/core 与 API
+│   └── api-index.md / conventions.md
+└── devstudio/                    ← DevStudio（按工程状态分册）
+    ├── README.md                 ← 索引：怎么选文档
+    ├── celestia.md               ← SDK + Celestia（sdk_celestia）
+    └── sdk.md                    ← SDK only / SDK+客户应用
 ```
 
 | 我想… | 读这个 |
@@ -196,9 +199,11 @@ docs/
 | 查 API | [api-index.md](guide/api-index.md) |
 | 确认文档与代码的约定 | [conventions.md](guide/conventions.md) |
 | 查分层 Guide | [guide/README.md](guide/README.md) |
-| 安装 / 使用 DevStudio（CLI / MCP / 推板） | [devstudio.md](guide/devstudio.md) |
+| 安装 / 使用 DevStudio（先选状态） | [devstudio/README.md](devstudio/README.md) |
+| Celestia 工程用 DevStudio | [devstudio/celestia.md](devstudio/celestia.md) |
+| 仅 SDK / SDK+客户应用用 DevStudio | [devstudio/sdk.md](devstudio/sdk.md) |
 | 用 AI 按场景干活 | [roles.md](quick-start/roles.md) → 工程根 `AGENTS.md` 命中的 Skill |
-| 排查上板 / 推应用 | [devstudio.md](guide/devstudio.md) §7 · celestia-debug / celestia-studio Skill |
+| 排查上板 / 推应用 / AOS 烧录 | [devstudio/celestia.md](devstudio/celestia.md) §6–§7 · celestia-debug / celestia-studio / anyka-dev-mcp |
 
 ### 7.1 按场景进入
 
@@ -216,7 +221,7 @@ docs/
 ## 8. Skills（AI 可执行知识）
 
 Skill 正文在 `devstudio/celestia/`、`devstudio/sdk/`，由工程根 **`AGENTS.md`** 按场景引用（`./build.sh` / `devstudio init` 生成）。
-**不要**复制到 `.cursor` / `.claude` / `.vscode`。用法见 [guide/devstudio.md](guide/devstudio.md)；MCP 定义在 `devstudio/ide/`。
+**不要**复制到 `.cursor` / `.claude` / `.vscode`，也**不要**另建 `docs/skills/` 副本。DevStudio 文档索引见 [devstudio/README.md](devstudio/README.md)；MCP 定义在工程根 `devstudio/ide/`。
 
 ---
 
@@ -235,6 +240,6 @@ Skill 正文在 `devstudio/celestia/`、`devstudio/sdk/`，由工程根 **`AGENT
 
 [回到顶部](#celestia) · [架构总览](architecture/overview.md) ·
 [产品形态](architecture/form-factor.md) · [术语对照表](glossary.md) ·
-[约定](guide/conventions.md) · [DevStudio](guide/devstudio.md)
+[约定](guide/conventions.md) · [DevStudio](devstudio/README.md)
 
 </div>

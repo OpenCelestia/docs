@@ -297,7 +297,7 @@ This project uses **product form factor** for display and interaction shape (dev
 | Term | Meaning in this project | Code basis |
 |:-----|:------------------------|:-----------|
 | **skill** | **Executable knowledge** for AI coding assistants: boundaries, commands, debug paths | Runtime: `devstudio/**/SKILL.md` (via workspace-root `AGENTS.md`) |
-| **DevStudio** | Workspace `devstudio/`: CLI / MCP / Skill; maintains `AGENTS.md` and `devstudio.yaml` | [guide/devstudio.en.md](guide/devstudio.en.md) |
+| **DevStudio** | Workspace `devstudio/`: CLI / MCP / Skill; maintains `AGENTS.md` and `devstudio.yaml` | [Index](devstudio/README.en.md) · [Celestia](devstudio/celestia.en.md) · [SDK](devstudio/sdk.en.md) |
 | **guide** | Human-facing **concepts and API** | `docs/guide/` |
 | **quick-start** | Linear path: clone → build → flash → validate | `docs/quick-start/` |
 | **Source-of-truth priority** | When docs vs code conflict: `tests/` › `*.c` › `*.h` › `Makefile` / `build.sh` / `config.mk` › `docs/` | `docs/CONTRIBUTING.en.md` |

@@ -3,7 +3,7 @@
 # 按场景协作（追问补齐）
 
 > 本文只说明：常见场景下，**缺什么信息就用 IDE Ask / MCP 表单追问**，再落地；不要贴表、不要让用户先填表。
-> DevStudio 按问题选能力见 [devstudio](../guide/devstudio.md)；Skill 路径见工程根 `AGENTS.md`。
+> DevStudio：Celestia 工程见 [celestia](../devstudio/celestia.md)，仅 SDK / 客户应用见 [sdk](../devstudio/sdk.md)；Skill 路径见工程根 `AGENTS.md`。
 
 ## 1. 怎么用
 

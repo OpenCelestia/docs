@@ -22,11 +22,11 @@ flowchart LR
 | Requirement | anypi_nova | anypi_nova_dev | anypi_luna | anypi_luna_dev | anypi_mira_dev |
 |------|------------|----------------|------------|----------------|------------|
 | Cross toolchain | `riscv64-anyka-linux-musl-` | `riscv64-anyka-linux-musl-` | `arm-anycloud-linux-uclibcgnueabi-` | `arm-anycloud-linux-uclibcgnueabi-` | `arm-none-eabi-` (aos, `setup_toolchain.sh`) |
-| Chip SDK | `system/AnyCloud39AV200/V1.04/` | `system/AnyCloud39AV200/V1.04/` | `system/AnyCloud39AV100_V2/V2.05/` | `system/AnyCloud39AV100_V2/V2.04/` | `system/Sky39AV130/V1.01/` |
+| Chip SDK | `system/AnyCloud39AV200/V1.04/` | `system/AnyCloud39AV200/V1.04/` | `system/AnyCloud39AV100_V2/V2.05/` | `system/AnyCloud39AV100_V2/V2.04/` | `system/Sky39AV130/V1.03/` |
 | Main binary | `ipc_main` | `nova_main` | `luna_main` | `luna_dev_main` | `mira_main` |
 | Packages | `TABLET=y` | `TABLET=y` | `WEARABLE=y` | `IPCAMERA=y` | `IPCAMERA=y` |
 
-> Toolchains are set by each SoC SDK’s `rules.mk`: AV200 (nova) uses RISC-V/musl (`riscv64-anyka-linux-musl-`); AV100_V2 (luna family) uses ARM/uClibc (`arm-anycloud-linux-uclibcgnueabi-`). At startup, `build.sh` clears inherited `CROSS_COMPILE` / `CROSS_TOOLCHAIN` so `rules.mk` `?=` assignments take effect. Exception: anypi_mira_dev has `CONFIG_OS_NAME=aos`; `project/anypi_mira_dev/setup_toolchain.sh` supplies the `arm-none-eabi-` (alios) toolchain (default `/opt/arm-alios-eabi`, or auto-extract from the SDK tarball).
+> Toolchains are set by each SoC SDK’s `rules.mk`: AV200 (nova) uses RISC-V/musl (`riscv64-anyka-linux-musl-`); AV100_V2 (luna family) uses ARM/uClibc (`arm-anycloud-linux-uclibcgnueabi-`). At startup, `build.sh` clears inherited `CROSS_COMPILE` / `CROSS_TOOLCHAIN` so `rules.mk` `?=` assignments take effect. Exception: anypi_mira_dev has `CONFIG_OS_NAME=aos`; `project/anypi_mira_dev/setup_toolchain.sh` selects `arm-none-eabi-` from `CONFIG_SOC_SDK_VERSION`. V1.03 prefers `/opt/arm-aos-eabi-reentsmall` (`arm-aos-eabi-reentsmall.tar.bz2`); V1.01 prefers `/opt/arm-alios-eabi`. On an SDK upgrade, confirm the gcc actually invoked belongs to the new package before chasing compile errors.
 
 ## Source layout
 

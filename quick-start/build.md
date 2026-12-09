@@ -1,3 +1,5 @@
+<p align="right"><a href="build.en.md">English</a> | <b>中文</b></p>
+
 # 构建指南
 
 > 前置：已完成 [源码下载](download.md) 与芯片 SDK 放置。
@@ -21,11 +23,11 @@ flowchart LR
 | 条件 | anypi_nova | anypi_nova_dev | anypi_luna | anypi_luna_dev | anypi_mira_dev |
 |------|------------|----------------|------------|----------------|------------|
 | 交叉工具链 | `riscv64-anyka-linux-musl-` | `riscv64-anyka-linux-musl-` | `arm-anycloud-linux-uclibcgnueabi-` | `arm-anycloud-linux-uclibcgnueabi-` | `arm-none-eabi-`（aos，`setup_toolchain.sh`） |
-| 芯片 SDK | `system/AnyCloud39AV200/V1.04/` | `system/AnyCloud39AV200/V1.04/` | `system/AnyCloud39AV100_V2/V2.05/` | `system/AnyCloud39AV100_V2/V2.04/` | `system/Sky39AV130/V1.01/` |
+| 芯片 SDK | `system/AnyCloud39AV200/V1.04/` | `system/AnyCloud39AV200/V1.04/` | `system/AnyCloud39AV100_V2/V2.05/` | `system/AnyCloud39AV100_V2/V2.04/` | `system/Sky39AV130/V1.03/` |
 | 主程序 | `ipc_main` | `nova_main` | `luna_main` | `luna_dev_main` | `mira_main` |
 | Packages | `TABLET=y` | `TABLET=y` | `WEARABLE=y` | `IPCAMERA=y` | `IPCAMERA=y` |
 
-> 工具链由各 SoC SDK 的 `rules.mk` 决定：AV200（nova）为 RISC-V/musl（`riscv64-anyka-linux-musl-`），AV100_V2（luna 系）为 ARM/uClibc（`arm-anycloud-linux-uclibcgnueabi-`）。`build.sh` 启动时会清空继承的 `CROSS_COMPILE` / `CROSS_TOOLCHAIN`，让 `rules.mk` 的 `?=` 赋值生效。例外：anypi_mira_dev 为 `CONFIG_OS_NAME=aos`，由 `project/anypi_mira_dev/setup_toolchain.sh` 提供 `arm-none-eabi-`（alios）工具链（默认 `/opt/arm-alios-eabi`，或自动解压 SDK 内 tarball）。
+> 工具链由各 SoC SDK 的 `rules.mk` 决定：AV200（nova）为 RISC-V/musl（`riscv64-anyka-linux-musl-`），AV100_V2（luna 系）为 ARM/uClibc（`arm-anycloud-linux-uclibcgnueabi-`）。`build.sh` 启动时会清空继承的 `CROSS_COMPILE` / `CROSS_TOOLCHAIN`，让 `rules.mk` 的 `?=` 赋值生效。例外：anypi_mira_dev 为 `CONFIG_OS_NAME=aos`，由 `project/anypi_mira_dev/setup_toolchain.sh` 按 `CONFIG_SOC_SDK_VERSION` 提供 `arm-none-eabi-`。V1.03 优先 `/opt/arm-aos-eabi-reentsmall`（包 `arm-aos-eabi-reentsmall.tar.bz2`）；V1.01 优先 `/opt/arm-alios-eabi`。升 SDK 版本时先确认实际 gcc 属于新包，再排编译错误。
 
 ## 源码结构
 

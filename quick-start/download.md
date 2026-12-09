@@ -65,7 +65,7 @@ celestia/system/
 ├── core/                     ← repo 已同步
 ├── AnyCloud39AV200/V1.04/    ← Nova
 ├── AnyCloud39AV100_V2/V2.05/ ← Luna 量产（V2.04 为 luna_dev）
-└── Sky39AV130/V1.01/         ← Mira（AOS）
+└── Sky39AV130/V1.03/         ← Mira 当前（AOS，V1.01 保留作回退）
 ```
 
 厂商 `.ko`、`.so`、`.a`、模型、字库和烧录镜像也不在树里。说明见 [开源风险](../open-source.md)。
@@ -82,3 +82,4 @@ repo forall -c 'git pull'
 
 - [构建指南](build.md)
 - [部署上板](deploy.md)
+- [DevStudio](../devstudio/README.md)

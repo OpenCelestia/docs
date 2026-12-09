@@ -2,7 +2,7 @@
 
 # Guide index
 
-Layer concepts and API quick reference. Conventions and DevStudio usage live here too.
+Layer concepts and API quick reference. Conventions live here. DevStudio tool docs: [`docs/devstudio/`](../devstudio/README.en.md).
 
 ## Layers
 
@@ -19,6 +19,6 @@ Layer concepts and API quick reference. Conventions and DevStudio usage live her
 |:-----|:--------|
 | [api-index.en.md](api-index.en.md) | Public headers and API navigation |
 | [conventions.en.md](conventions.en.md) | Doc and code conventions |
-| [devstudio.en.md](devstudio.en.md) | DevStudio: CLI / MCP / Skill; two-stage flow; device 7777 |
+| [DevStudio](../devstudio/README.en.md) | Index; [Celestia](../devstudio/celestia.en.md) / [SDK-only·customer](../devstudio/sdk.en.md) |
 
-Skill bodies live under `devstudio/celestia/` and `devstudio/sdk/`, referenced from workspace-root **`AGENTS.md`** (written by `./build.sh` / `devstudio init`). **Do not** copy them into `.cursor` / `.claude` / `.vscode`.
+Skill bodies live under workspace-root `devstudio/celestia/` and `devstudio/sdk/`, referenced from **`AGENTS.md`** (written by `./build.sh` / `devstudio init`). **Do not** copy them into `.cursor` / `.claude` / `.vscode`.
